@@ -25,13 +25,39 @@ const tgl = date.getDate()
 const month = date.getMonth()
 const year = date.getFullYear()
 
-hari.innerHTML = `${dayID()}, ${tgl} ${monthID()} ${year}`
+const namaHari = [
+  "Minggu",
+  "Senin",
+  "Selasa",
+  "Rabu",
+  "Kamis",
+  "Jumat",
+  "Sabtu"
+]
+
+const namaBulan = [
+  "Januari",
+  "Februari",
+  "Maret",
+  "April",
+  "Mei",
+  "Juni",
+  "Juli",
+  "Agustus",
+  "September",
+  "Oktober",
+  "November",
+  "Desember"
+]
+
+hari.innerHTML =
+`${namaHari[date.getDay()]}, ${tgl} ${namaBulan[date.getMonth()]} ${year}`
 jam.innerHTML = `${hour}:${minutes}`
 
 // Dirubah 
-const pengirim = "Ichwan";
+const pengirim = "- Ichwan - ";
 const nomorWa = "+621290828031" // awalan nomor 0 harus di awalin 62  
-const textWa = "Ah bisa aja kamu"
+const textWa = "Kayaknya No kamu rahasia, jadi kamu saja ya yang chat no ini HEHEHE"
 const pesan = ``;
 
 if (pengirim) {
@@ -58,14 +84,14 @@ hilang1.addEventListener('click', () => {
   Swal.fire({
     imageUrl: "/assets/img/stiker_mylove.gif",
     imageHeight: 120,
-    title: 'hallo cantik, Tulis Nama Kamu',
-    html: `<input type="text" id="login" class="swal2-input" placeholder="Tulis Nama kamu">`,
+    title: 'Hi, coba tulis nama kamu yaa',
+    html: `<input type="text" id="login" class="swal2-input" placeholder="Nama kamu yah">`,
     confirmButtonText: 'Kirim',
     focusConfirm: false,
     preConfirm: () => {
       const login = Swal.getPopup().querySelector('#login').value
       if (!login) {
-        Swal.showValidationMessage(`DIJAWABB YA SAYANG :(`)
+        Swal.showValidationMessage(`NO NO YA harus di isi haha`)
       }
       return { login }
     }
@@ -73,7 +99,7 @@ hilang1.addEventListener('click', () => {
     let i = 0;
     const speed = 50;
     const namaAwal = result.value.login.charAt(0)
-    let txt = `hi sayang ${result.value.login} I love you, I trust you. I want to always be there for you in everything.  I promise to trust you more and be the best version of myself for you.❤️${namaAwal.toUpperCase()}, ${pesan}`;
+    let txt = `hi ${result.value.login}  Cepet sembuh yaah. Jaga pola tidur n makan nya oke? iya oke ichwan hahaha. boleh ngga aku kenal kamu lebih jauh lagi? siapa tau kamu gatau kalau aku ternyata ultramen? WKWKWKW. We can move on WhatsApp, you can contact me if you want, okayyy Marisa? ${namaAwal.toUpperCase()}, ${pesan}`;
 
     const typeWriter = () => {
       if (i < txt.length) {
@@ -84,8 +110,9 @@ hilang1.addEventListener('click', () => {
         setTimeout(typeWriter, speed)
       } else {
         messege2.classList.add('kelip')
-        body.classList.replace('background1', 'background2')
-        body.classList.add('muncul')
+       body.classList.remove('background1')
+body.classList.add('background2')
+body.classList.add('muncul')
         hilang2.style.display = "block"
       }
     }

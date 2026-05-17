@@ -7,16 +7,49 @@ body {
   font-family: 'Roboto', sans-serif;
 }
 
+/* CONTAINER */
 .body {
   text-align: center;
+  width: 100%;
   height: 100vh;
   overflow: hidden;
   position: relative;
   z-index: 1;
+
+  /* background setup */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  /* animasi perpindahan */
+  transition: background-image 0.8s ease-in-out;
 }
 
+/* BACKGROUND 1 */
+.background1 {
+  background-image:
+    linear-gradient(
+      rgba(0,0,0,0.3),
+      rgba(255,255,255,0.3)
+    ),
+    url('../img/profile1.jpeg');
+}
+
+/* BACKGROUND 2 */
+.background2 {
+  background-image:
+    linear-gradient(
+      rgba(0,0,0,0.3),
+      rgba(0,0,0,0.3)
+    ),
+    url('../img/profile2.jpeg');
+}
+
+/* JAM */
 #waktu {
   margin-top: 7rem;
+  position: relative;
+  z-index: 10;
 }
 
 #waktu h1 {
@@ -25,6 +58,7 @@ body {
   font-size: 70px;
   color: white;
   margin: 0;
+  text-shadow: 0 0 10px rgba(0,0,0,0.8);
 }
 
 #waktu p {
@@ -32,20 +66,8 @@ body {
   color: white;
   font-weight: 300;
   margin-top: 10px;
+  text-shadow: 0 0 10px rgba(0,0,0,0.8);
 }
-
-.background1 {
-  background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url('/assets/img/bg1.jpg');
-  background-size: cover;
-  background-position: center;
-}
-
-.background2 {
-  background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url('/assets/img/bg2.jpg');
-  background-size: cover;
-  background-position: center;
-}
-
 .muncul {
   animation: muncul 1.2s ease;
 }
@@ -60,20 +82,31 @@ body {
 }
 
 .messege-box {
-  background-color: rgba(233, 233, 233, 0.9);
-  margin: 2rem 1rem;
-  padding: 15px;
-  border-radius: 1rem;
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.8);
-  text-align: left;
-  transform: translateX(-100vw);
-  transition: 0.5s all ease;
-}
+  background-color: rgba(233, 233, 233, 0.75);
+  
+  width: 85%;
+  max-width: 420px;
 
+  margin: 8rem auto 0 auto;
+
+  padding: 15px;
+
+  border-radius: 1rem;
+
+  box-shadow: 0 0 10px rgba(0,0,0,0.8);
+
+  text-align: left;
+
+  transform: translateX(-100vw);
+
+  transition: 0.5s all ease;
+
+  backdrop-filter: blur(4px);
+}
 .messege-box1,
 .messege-box2 {
   max-width: 90%;
-  margin: 20px auto;
+  margin: 3rem auto 0 auto;
 }
 
 .notif-wa {
